@@ -90,7 +90,8 @@ export default class FileSystemLoader {
           ? importFile
           : path.resolve(path.dirname(fileRelativePath), importFile);
 
-        const localTokens = await this.fetch(importFilePath, relativeTo, undefined, initialContents);
+        // An imported file is read from disk: `initialContents` belongs to the importing file only.
+        const localTokens = await this.fetch(importFilePath, relativeTo);
         Object.assign(importTokens, localTokens);
       }
     }

@@ -1,3 +1,4 @@
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert';
 
@@ -37,6 +38,15 @@ describe(DtsCreator, () => {
 
     it('returns DtsContent instance combined css', async () => {
       const content = await new DtsCreator().create('fixtures/combined/combined.css');
+      assert.equal(content.contents.length, 3);
+      assert.equal(content.contents[0], 'readonly "block": string;');
+      assert.equal(content.contents[1], 'readonly "box": string;');
+      assert.equal(content.contents[2], 'readonly "myClass": string;');
+    });
+
+    it('returns DtsContent instance combined css from the pair of path and contents', async () => {
+      const filePath = 'fixtures/combined/combined.css';
+      const content = await new DtsCreator().create(filePath, await fs.readFile(filePath, 'utf-8'));
       assert.equal(content.contents.length, 3);
       assert.equal(content.contents[0], 'readonly "block": string;');
       assert.equal(content.contents[1], 'readonly "box": string;');
